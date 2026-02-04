@@ -1,0 +1,55 @@
+﻿.ticker-wrap {
+  width: 100%;
+  overflow: hidden;
+  background-color: #333;
+  padding-left: 100%;
+  box-sizing: border-box;
+}
+
+.ticker {
+  display: inline-block;
+  white-space: nowrap;
+  padding-right: 100%;
+  box-sizing: border-box;
+  animation-iteration-count: infinite;
+  animation-timing-function: linear;
+  animation-name: ticker;
+  animation-duration: 30s;
+}
+
+.ticker-item {
+  display: inline-block;
+  padding: 0 2rem;
+  font-size: 1.2rem;
+  color: white;
+}
+
+@keyframes ticker {
+  0% {
+    -webkit-transform: translate3d(0, 0, 0);
+    transform: translate3d(0, 0, 0);
+    visibility: visible;
+  }
+
+  100% {
+    -webkit-transform: translate3d(-100%, 0, 0);
+    transform: translate3d(-100%, 0, 0);
+  }
+}
+
+.x-small { font-size: 0.75rem; }
+.letter-spacing-1 { letter-spacing: 1px; }
+
+/* React-Select styling to match rounded corners */
+#company-dropdown .Select-control, 
+#company-dropdown .select__control {
+    border-radius: 20px !important;
+    border: 1px solid rgba(0, 255, 255, 0.4) !important;
+    overflow: hidden;
+}
+
+#company-dropdown .Select-menu-outer,
+#company-dropdown .select__menu {
+    border-radius: 10px !important;
+    margin-top: 5px;
+}

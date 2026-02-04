@@ -1,0 +1,4 @@
+Model,Current Price,Predicted +1 Day,Predicted +7 Days,Predicted +30 Days,MAPE (1D),MAPE (7D),MAPE (30D),RMSE (30D),Signal,Rationale
+Random Forest,320.6,332.32,323.04,328.54,1.11,2.06,4.04,16.89,HOLD,Flat (Score: 0.5)
+HistGradientBoosting,320.6,325.9,327.65,320.99,1.16,2.92,3.26,13.13,BUY,"Bullish 1D, Bullish 7D (+2.2%)"
+LSTM,320.6,325.3900146484375,328.9100036621094,327.489990234375,0.97,1.71,3.16,12.72,BUY,"Bullish 1D, Bullish 7D (+2.6%)"
