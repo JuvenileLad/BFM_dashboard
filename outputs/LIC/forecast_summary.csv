@@ -1,4 +1,4 @@
 Model,Current Price,Predicted +1 Day,Predicted +7 Days,Predicted +30 Days,MAPE (1D),MAPE (7D),MAPE (30D),RMSE (30D),Signal,Rationale
-Random Forest,799.0,810.81,781.33,785.02,1.13,2.5,4.7,50.14,HOLD,Volatile/Uncertain (Score: -0.5)
-HistGradientBoosting,799.0,807.31,781.98,785.85,1.42,3.52,5.93,61.24,HOLD,Volatile/Uncertain (Score: -0.5)
-LSTM,799.0,800.72998046875,793.3499755859375,777.530029296875,1.01,2.32,5.15,65.07,HOLD,Flat (Score: 0.0)
+Random Forest,901.85,848.52,840.67,811.39,1.13,2.88,5.04,54.45,SELL,"Bearish 1D, Bearish 7D (-6.8%)"
+HistGradientBoosting,901.85,856.07,888.01,802.97,1.49,3.02,6.99,71.48,SELL,"Bearish 1D, Bearish 7D (-1.5%)"
+LSTM,901.85,904.2999877929688,961.9099731445312,984.0,1.04,2.0,4.3,52.7,BUY,Bullish 7D (+6.7%)

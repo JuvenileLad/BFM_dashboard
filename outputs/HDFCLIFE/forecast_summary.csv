@@ -1,4 +1,4 @@
 Model,Current Price,Predicted +1 Day,Predicted +7 Days,Predicted +30 Days,MAPE (1D),MAPE (7D),MAPE (30D),RMSE (30D),Signal,Rationale
-Random Forest,715.3,713.06,696.29,670.82,3.4,5.89,9.21,76.18,SELL,Bearish 7D (-2.7%)
-HistGradientBoosting,715.3,710.55,684.69,653.1,3.35,5.88,9.39,78.61,SELL,Bearish 7D (-4.3%)
-LSTM,715.3,725.0,709.0,703.3599853515625,1.73,2.67,6.3,57.41,HOLD,Flat (Score: 0.5)
+Random Forest,703.5,710.14,694.12,678.7,3.42,5.9,9.22,76.13,HOLD,Flat (Score: -0.5)
+HistGradientBoosting,703.5,704.24,676.6,674.73,3.66,5.91,9.26,77.23,SELL,Bearish 7D (-3.8%)
+LSTM,703.5,704.469970703125,697.260009765625,705.5499877929688,1.14,2.79,6.85,61.27,HOLD,Flat (Score: 0.0)

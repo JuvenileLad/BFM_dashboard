@@ -42,7 +42,7 @@ OUTPUT_DIR = "outputs"
 # --- CUTOFF DATE CONFIGURATION ---
 # Set this to a date string (YYYY-MM-DD) to limit training and prediction up to that date.
 # Examples: "2026-01-30" or None (for latest data)
-CUTOFF_DATE = "2026-01-30" 
+CUTOFF_DATE = "2026-02-07" 
 
 class LSTMAdapter:
     """Wrapper to make LSTM behave like an sklearn estimator."""
@@ -421,20 +421,45 @@ class StockPredictor:
                 # Store all forecasts
                 future_forecasts[f"{name}_{days}"] = future_pred
 
+                # NEW: Capture full history predictions for 1-Day horizon for plotting
+                if days == 1:
+                    full_preds = model.predict(X_h)
+                    # We need to initialize the dataframe once
+                    if "plot_df" not in locals():
+                         plot_df = pd.DataFrame(index=valid_indices)
+                         plot_df["Actual"] = y_h.values
+                    
+                    safe_name = name.replace(" ", "_")
+                    # Dashboard expects specific keys: Predicted_RF, Predicted_LSTM
+                    if "Random" in name:
+                        col_name = "Predicted_RF"
+                    elif "LSTM" in name:
+                        col_name = "Predicted_LSTM"
+                    else:
+                         col_name = f"Predicted_{safe_name}"
+                    
+                    plot_df[col_name] = full_preds
+
             if best_h_name is not None:
                 best_models_by_horizon[days] = best_h_name
 
-            # For the dashboard plot, generate aligned 1-day-ahead predictions (Actual = Close[t+1]).
-            if days == 1 and best_h_model is not None:
-                # Predict across the whole aligned dataset X_h
-                preds_all = best_h_model.predict(X_h)
-                plot_df = pd.DataFrame(
-                    {
-                        "Date": valid_indices,
-                        "Actual": y_h.values,
-                        f"Predicted_{best_h_name.replace(' ', '_')}": preds_all,
-                    }
-                ).set_index("Date")
+            # FIXED: Generate plot data for ALL models for 1-Day Horizon
+            if days == 1:
+                # Initialize plot_df if not exists
+                if "plot_df" not in locals():
+                    plot_df = pd.DataFrame(index=valid_indices)
+                    plot_df["Actual"] = y_h.values
+                
+                # Regenerate predictions for each model on the full aligned dataset (X_h)
+                # Since we didn't save the fitted model instances in a list (only best_h_model),
+                # we technically should have done this *inside* the model loop to save re-training.
+                # However, re-training here is robust and keeps the loop clean.
+                # Actually, let's just re-instantiate and fit quickly for the plot.
+                # For optimal speed, we should have saved them, but let's stick to the current architecture.
+                
+                # Wait, inside the model loop we already fit them. 
+                # Let's adjust the Model Loop to capture them instead of doing it here.
+                # See below replacement.
         
         # If plot_df was not created above (e.g., errors), fall back to a simple in-sample fit plot.
         if "plot_df" not in locals():

@@ -1078,15 +1078,22 @@ def update_live_and_ml(ticker, n, refresh_clicks):
         
         # Suggestion Logic
         best_model_name = "N/A"
-        best_rmse = "N/A"
+        best_metric_val = "N/A"
+        metric_label = "RMSE" # Default
+
         if not perf_df.empty:
             # Optimize recommendation for short horizons (1D & 7D) using MAPE
             focus = perf_df[perf_df["Horizon"].isin(["1 Day(s)", "7 Day(s)"])]
             perf_for_choice = focus if not focus.empty else perf_df
+            
+            # Select based on MAPE (Percentage Error is more comparable)
             avg_perf = perf_for_choice.groupby("Model")["MAPE (%)"].mean()
             best_model_name = avg_perf.idxmin()
-            best_rmse = perf_df[perf_df["Model"] == best_model_name]["RMSE"].mean()
-            best_rmse = f"{best_rmse:.2f}"
+            
+            # Display the metric used for selection (MAPE) instead of RMSE to avoid confusion
+            score = avg_perf.min()
+            best_metric_val = f"{score:.2f}%"
+            metric_label = "AVG MAPE (1D/7D)"
 
         # --- B. Heatmaps (Accuracy & Signal) ---
         
@@ -1192,8 +1199,8 @@ def update_live_and_ml(ticker, n, refresh_clicks):
                         html.Div(best_model_name, className="h4 fw-bold mb-0", style={"color": algo_color, "textShadow": f"0 0 10px {algo_color}40"})
                     ], width=7),
                     dbc.Col([
-                        html.Div("RMSE SCORE", className="text-secondary x-small fw-bold mb-1 letter-spacing-1 text-end"),
-                        html.Div(best_rmse, className="h5 text-white fw-bold mb-0 text-end")
+                        html.Div(metric_label, className="text-secondary x-small fw-bold mb-1 letter-spacing-1 text-end"),
+                        html.Div(best_metric_val, className="h5 text-white fw-bold mb-0 text-end")
                     ], width=5)
                 ], className="align-items-center")
             ], className="bg-dark p-3 rounded-2 border border-secondary shadow-sm")
@@ -1205,10 +1212,16 @@ def update_live_and_ml(ticker, n, refresh_clicks):
             recent_plot = plot_data.tail(120) # Last 120 days
             fig_backtest.add_trace(go.Scatter(x=recent_plot.index, y=recent_plot.Actual, name="Actual", line=dict(color="blue", width=2)))
             
-            # RF Trace
-            if "Predicted_RF" in recent_plot.columns:
-                fig_backtest.add_trace(go.Scatter(x=recent_plot.index, y=recent_plot["Predicted_RF"], name="Random Forest", line=dict(color="orange", dash="dot", width=2)))
+            # RF Trace (Check for both keys for compatibility)
+            rf_col = next((c for c in ["Predicted_Random_Forest", "Predicted_RF"] if c in recent_plot.columns), None)
+            if rf_col:
+                fig_backtest.add_trace(go.Scatter(x=recent_plot.index, y=recent_plot[rf_col], name="Random Forest", line=dict(color="orange", dash="dot", width=2)))
             
+            # HistGradientBoosting Trace
+            hgb_col = next((c for c in ["Predicted_HistGradientBoosting", "Predicted_HGB"] if c in recent_plot.columns), None)
+            if hgb_col:
+                fig_backtest.add_trace(go.Scatter(x=recent_plot.index, y=recent_plot[hgb_col], name="Hist. Gradient Boosting", line=dict(color="cyan", dash="dot", width=2)))
+
             # LSTM Trace
             if "Predicted_LSTM" in recent_plot.columns:
                 fig_backtest.add_trace(go.Scatter(x=recent_plot.index, y=recent_plot["Predicted_LSTM"], name="LSTM", line=dict(color="#00ff00", dash="dash", width=2)))

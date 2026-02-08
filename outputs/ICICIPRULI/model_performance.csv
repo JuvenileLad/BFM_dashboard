@@ -1,10 +1,10 @@
 Model,Horizon,RMSE,MAPE (%)
-Random Forest,1 Day(s),31.56,2.75
-HistGradientBoosting,1 Day(s),31.8,2.77
-LSTM,1 Day(s),11.69,1.37
-Random Forest,7 Day(s),44.58,5.14
-HistGradientBoosting,7 Day(s),44.35,5.2
-LSTM,7 Day(s),30.29,3.8
-Random Forest,30 Day(s),66.87,8.29
-HistGradientBoosting,30 Day(s),70.17,8.62
-LSTM,30 Day(s),57.97,7.07
+Random Forest,1 Day(s),31.04,2.73
+HistGradientBoosting,1 Day(s),30.99,2.73
+LSTM,1 Day(s),11.16,1.33
+Random Forest,7 Day(s),44.07,5.02
+HistGradientBoosting,7 Day(s),44.24,5.09
+LSTM,7 Day(s),26.07,3.21
+Random Forest,30 Day(s),66.54,8.23
+HistGradientBoosting,30 Day(s),68.76,8.4
+LSTM,30 Day(s),62.1,7.62
